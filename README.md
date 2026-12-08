@@ -17,25 +17,6 @@ all three can run on one `vcan0` at the same time.
 <img src="docs/lights.png" width="32%">
 </p>
 
-## Background
-
-I wanted to see how a head unit is split from the ECUs it controls. The
-screen does not switch anything itself. It sends a request, the BCM decides
-whether to carry it out, and the screen only draws what the BCM reports back.
-If the BCM goes quiet, the screen shows dashes instead of old values.
-
-The layout follows the home screen of Automotive Grade Linux [1] in spirit
-(one main screen, functions as tiles) but is portrait, 768 x 1024, like the
-centre screens in a lot of current cars: the car on top, six large buttons
-under it, climate always along the bottom. Lights, windows and drive mode
-open a panel from the bottom instead of a new page, so the car stays in view
-and you can watch the glass move while you hold the button.
-
-Frames that carry commands are protected with a CRC-8 (SAE J1850 polynomial)
-and a 4-bit alive counter, the same scheme as AUTOSAR E2E profile 1 [2].
-car-core drops a received frame with a bad CRC and counts it; the simulated
-BCM checks both CRC and counter on what car-core sends.
-
 ## Requirements
 
 Developed on Ubuntu 22.04 with its Qt 6.2.4 packages. Any Qt 6.2 or newer
