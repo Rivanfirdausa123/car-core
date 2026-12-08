@@ -1,0 +1,166 @@
+VERSION "1.0"
+
+
+NS_ :
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	BA_DEF_DEF_
+
+BS_:
+
+BU_: HMI BCM TPMS ECM ABS TCM HVAC
+
+
+BO_ 800 BODY_COMMAND: 8 HMI
+ SG_ LockRequest : 0|2@1+ (1,0) [0|2] "" BCM
+ SG_ TailgateRequest : 2|1@1+ (1,0) [0|1] "" BCM
+ SG_ MirrorFold : 3|1@1+ (1,0) [0|1] "" BCM
+ SG_ DriveMode : 4|2@1+ (1,0) [0|2] "" BCM
+ SG_ WindowTargetFL : 8|8@1+ (1,0) [0|255] "%" BCM
+ SG_ WindowTargetFR : 16|8@1+ (1,0) [0|255] "%" BCM
+ SG_ WindowTargetRL : 24|8@1+ (1,0) [0|255] "%" BCM
+ SG_ WindowTargetRR : 32|8@1+ (1,0) [0|255] "%" BCM
+ SG_ LightSwitch : 40|2@1+ (1,0) [0|3] "" BCM
+ SG_ FogFront : 42|1@1+ (1,0) [0|1] "" BCM
+ SG_ FogRear : 43|1@1+ (1,0) [0|1] "" BCM
+ SG_ AmbientLevel : 44|4@1+ (1,0) [0|10] "" BCM
+ SG_ BodyCommandCounter : 48|4@1+ (1,0) [0|15] "" BCM
+ SG_ BodyCommandCrc : 56|8@1+ (1,0) [0|255] "" BCM
+
+BO_ 808 BODY_STATUS: 8 BCM
+ SG_ Locked : 0|1@1+ (1,0) [0|1] "" HMI
+ SG_ DoorOpenFL : 1|1@1+ (1,0) [0|1] "" HMI
+ SG_ DoorOpenFR : 2|1@1+ (1,0) [0|1] "" HMI
+ SG_ DoorOpenRL : 3|1@1+ (1,0) [0|1] "" HMI
+ SG_ DoorOpenRR : 4|1@1+ (1,0) [0|1] "" HMI
+ SG_ TailgateOpen : 5|1@1+ (1,0) [0|1] "" HMI
+ SG_ MirrorsFolded : 6|1@1+ (1,0) [0|1] "" HMI
+ SG_ WindowFL : 8|8@1+ (1,0) [0|100] "%" HMI
+ SG_ WindowFR : 16|8@1+ (1,0) [0|100] "%" HMI
+ SG_ WindowRL : 24|8@1+ (1,0) [0|100] "%" HMI
+ SG_ WindowRR : 32|8@1+ (1,0) [0|100] "%" HMI
+ SG_ LowBeamOn : 40|1@1+ (1,0) [0|1] "" HMI
+ SG_ ParkingLampsOn : 41|1@1+ (1,0) [0|1] "" HMI
+ SG_ FogFrontOn : 42|1@1+ (1,0) [0|1] "" HMI
+ SG_ FogRearOn : 43|1@1+ (1,0) [0|1] "" HMI
+ SG_ DriveModeActual : 44|2@1+ (1,0) [0|2] "" HMI
+ SG_ BodyStatusCounter : 48|4@1+ (1,0) [0|15] "" HMI
+ SG_ BodyStatusCrc : 56|8@1+ (1,0) [0|255] "" HMI
+
+BO_ 960 TPMS_STATUS: 8 TPMS
+ SG_ PressureFL : 0|8@1+ (0.02,0) [0|5.1] "bar" HMI
+ SG_ PressureFR : 8|8@1+ (0.02,0) [0|5.1] "bar" HMI
+ SG_ PressureRL : 16|8@1+ (0.02,0) [0|5.1] "bar" HMI
+ SG_ PressureRR : 24|8@1+ (0.02,0) [0|5.1] "bar" HMI
+ SG_ LowFL : 32|1@1+ (1,0) [0|1] "" HMI
+ SG_ LowFR : 33|1@1+ (1,0) [0|1] "" HMI
+ SG_ LowRL : 34|1@1+ (1,0) [0|1] "" HMI
+ SG_ LowRR : 35|1@1+ (1,0) [0|1] "" HMI
+ SG_ TpmsCounter : 48|4@1+ (1,0) [0|15] "" HMI
+
+BO_ 192 ENGINE_1: 8 ECM
+ SG_ EngineSpeed : 0|16@1+ (0.25,0) [0|16383.75] "rpm" HMI
+ SG_ ThrottlePosition : 16|8@1+ (0.4,0) [0|100] "%" HMI
+ SG_ EngineRunning : 24|1@1+ (1,0) [0|1] "" HMI
+ SG_ Engine1Counter : 60|4@1+ (1,0) [0|15] "" HMI
+
+BO_ 352 ABS_1: 8 ABS
+ SG_ VehicleSpeed : 7|16@0+ (0.01,0) [0|655.35] "km/h" HMI
+ SG_ AbsFault : 16|1@1+ (1,0) [0|1] "" HMI
+ SG_ EscActive : 17|1@1+ (1,0) [0|1] "" HMI
+ SG_ EscOff : 18|1@1+ (1,0) [0|1] "" HMI
+ SG_ LongAcceleration : 24|16@1- (0.001,0) [-32.768|32.767] "m/s2" HMI
+ SG_ Abs1Counter : 60|4@1+ (1,0) [0|15] "" HMI
+
+BO_ 416 TCM_1: 8 TCM
+ SG_ GearLever : 0|3@1+ (1,0) [0|7] "" HMI
+ SG_ GearActual : 4|4@1+ (1,0) [0|15] "" HMI
+ SG_ TransOilTemp : 8|8@1+ (1,-40) [-40|215] "degC" HMI
+
+BO_ 704 ENGINE_2: 8 ECM
+ SG_ CoolantTemp : 0|8@1+ (1,-40) [-40|215] "degC" HMI
+ SG_ OilPressure : 8|8@1+ (0.04,0) [0|10.2] "bar" HMI
+ SG_ FuelLevel : 16|8@1+ (0.4,0) [0|100] "%" HMI
+ SG_ BatteryVoltage : 24|8@1+ (0.1,0) [0|25.5] "V" HMI
+ SG_ CheckEngine : 32|1@1+ (1,0) [0|1] "" HMI
+ SG_ OilPressureLow : 33|1@1+ (1,0) [0|1] "" HMI
+ SG_ CoolantOverheat : 34|1@1+ (1,0) [0|1] "" HMI
+ SG_ ChargingFault : 35|1@1+ (1,0) [0|1] "" HMI
+
+BO_ 928 BODY_1: 8 BCM
+ SG_ TurnLeft : 0|1@1+ (1,0) [0|1] "" HMI
+ SG_ TurnRight : 1|1@1+ (1,0) [0|1] "" HMI
+ SG_ HighBeam : 2|1@1+ (1,0) [0|1] "" HMI
+ SG_ LowBeam : 3|1@1+ (1,0) [0|1] "" HMI
+ SG_ ParkingBrake : 4|1@1+ (1,0) [0|1] "" HMI
+ SG_ SeatbeltUnfastened : 5|1@1+ (1,0) [0|1] "" HMI
+ SG_ DoorOpen : 6|1@1+ (1,0) [0|1] "" HMI
+ SG_ OutsideTemp : 8|8@1+ (0.5,-40) [-40|87.5] "degC" HMI
+ SG_ Odometer : 23|24@0+ (0.1,0) [0|1677721.5] "km" HMI
+
+BO_ 944 HVAC_CONTROL: 8 HMI
+ SG_ Power : 0|1@1+ (1,0) [0|1] "" HVAC
+ SG_ AutoMode : 1|1@1+ (1,0) [0|1] "" HVAC
+ SG_ AcRequest : 2|1@1+ (1,0) [0|1] "" HVAC
+ SG_ Recirculation : 3|1@1+ (1,0) [0|1] "" HVAC
+ SG_ FrontDefrost : 4|1@1+ (1,0) [0|1] "" HVAC
+ SG_ RearDefrost : 5|1@1+ (1,0) [0|1] "" HVAC
+ SG_ DualSync : 6|1@1+ (1,0) [0|1] "" HVAC
+ SG_ FanSpeed : 8|4@1+ (1,0) [0|7] "" HVAC
+ SG_ AirDistribution : 12|3@1+ (1,0) [0|4] "" HVAC
+ SG_ DriverSetpoint : 16|8@1+ (0.5,0) [15.5|28.5] "degC" HVAC
+ SG_ PassengerSetpoint : 24|8@1+ (0.5,0) [15.5|28.5] "degC" HVAC
+ SG_ DriverSeatHeat : 32|2@1+ (1,0) [0|3] "" HVAC
+ SG_ PassengerSeatHeat : 34|2@1+ (1,0) [0|3] "" HVAC
+ SG_ HvacControlCounter : 48|4@1+ (1,0) [0|15] "" HVAC
+ SG_ HvacControlCrc : 56|8@1+ (1,0) [0|255] "" HVAC
+
+BO_ 952 HVAC_STATUS: 8 HVAC
+ SG_ CabinTemp : 0|8@1+ (0.5,-40) [-40|87.5] "degC" HMI
+ SG_ OutsideTemp : 8|8@1+ (0.5,-40) [-40|87.5] "degC" HMI
+ SG_ CompressorOn : 16|1@1+ (1,0) [0|1] "" HMI
+ SG_ BlowerDuty : 24|8@1+ (0.4,0) [0|100] "%" HMI
+ SG_ HvacStatusCounter : 48|4@1+ (1,0) [0|15] "" HMI
+
+
+
+CM_ BO_ 800 "Requests from the car-core screen. Sent every 100 ms and right after a change.";
+CM_ BO_ 808 "What the body controller actually did.";
+CM_ BO_ 960 "Tyre pressures from the TPMS receiver.";
+CM_ BO_ 192 "Same layout as instrument-cluster/dbc/cluster.dbc.";
+CM_ BO_ 352 "Same layout as instrument-cluster/dbc/cluster.dbc.";
+CM_ BO_ 416 "Same layout as instrument-cluster/dbc/cluster.dbc.";
+CM_ BO_ 704 "Same layout as instrument-cluster/dbc/cluster.dbc.";
+CM_ BO_ 928 "Same layout as instrument-cluster/dbc/cluster.dbc.";
+CM_ BO_ 944 "Same layout as climate-panel/dbc/climate.dbc. car-core only listens.";
+CM_ BO_ 952 "Same layout as climate-panel/dbc/climate.dbc.";
+CM_ SG_ 800 LockRequest "Event. Held for three frames, then back to 0.";
+CM_ SG_ 800 TailgateRequest "Event. Held for three frames, then back to 0.";
+CM_ SG_ 800 WindowTargetFL "0 = closed, 100 = fully open, 255 = no request (keep the last target).";
+CM_ SG_ 800 WindowTargetFR "0 = closed, 100 = fully open, 255 = no request (keep the last target).";
+CM_ SG_ 800 WindowTargetRL "0 = closed, 100 = fully open, 255 = no request (keep the last target).";
+CM_ SG_ 800 WindowTargetRR "0 = closed, 100 = fully open, 255 = no request (keep the last target).";
+CM_ SG_ 800 BodyCommandCrc "CRC-8 SAE J1850 (poly 0x1D, init 0xFF, xor 0xFF) over bytes 0..6.";
+CM_ SG_ 808 BodyStatusCrc "CRC-8 SAE J1850 (poly 0x1D, init 0xFF, xor 0xFF) over bytes 0..6.";
+CM_ SG_ 960 LowFL "Set below 1.9 bar.";
+
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 10000;
+BA_DEF_DEF_  "GenMsgCycleTime" 0;
+BA_ "GenMsgCycleTime" BO_ 800 100;
+BA_ "GenMsgCycleTime" BO_ 808 100;
+BA_ "GenMsgCycleTime" BO_ 960 500;
+BA_ "GenMsgCycleTime" BO_ 192 20;
+BA_ "GenMsgCycleTime" BO_ 352 20;
+BA_ "GenMsgCycleTime" BO_ 416 50;
+BA_ "GenMsgCycleTime" BO_ 704 100;
+BA_ "GenMsgCycleTime" BO_ 928 100;
+BA_ "GenMsgCycleTime" BO_ 944 100;
+BA_ "GenMsgCycleTime" BO_ 952 500;
+
+VAL_ 800 LockRequest 0 "None" 1 "Lock" 2 "Unlock" ;
+VAL_ 800 DriveMode 0 "Eco" 1 "Comfort" 2 "Sport" ;
+VAL_ 800 LightSwitch 0 "Off" 1 "Auto" 2 "Parking" 3 "Low" ;
+VAL_ 808 DriveModeActual 0 "Eco" 1 "Comfort" 2 "Sport" ;
+VAL_ 416 GearLever 0 "P" 1 "R" 2 "N" 3 "D" 4 "S" ;
