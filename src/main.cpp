@@ -42,7 +42,7 @@ int main(int argc, char* argv[])
                                               QStringLiteral("Save the window to a PNG after a few seconds and quit."),
                                               QStringLiteral("file"));
     const QCommandLineOption themeOption(QStringLiteral("theme"),
-                                         QStringLiteral("auto, day or night for this run (normally set in the Lights panel)."),
+                                         QStringLiteral("light or dark for this run, without saving it."),
                                          QStringLiteral("mode"));
     args.addOptions({interfaceOption, offlineOption, fullscreenOption, sheetOption, serviceOption, themeOption,
                      screenshotOption});
@@ -56,16 +56,11 @@ int main(int argc, char* argv[])
     DisplaySettings display;
     if (args.isSet(themeOption)) {
         const QString mode = args.value(themeOption);
-        if (mode == QLatin1String("day")) {
-            display.force(DisplaySettings::Day);
-        } else if (mode == QLatin1String("night")) {
-            display.force(DisplaySettings::Night);
-        } else if (mode == QLatin1String("auto")) {
-            display.force(DisplaySettings::Auto);
-        } else {
-            qWarning("--theme takes auto, day or night");
+        if (mode != QLatin1String("light") && mode != QLatin1String("dark")) {
+            qWarning("--theme takes light or dark");
             return 2;
         }
+        display.force(mode == QLatin1String("light"));
     }
     qmlRegisterSingletonInstance("Vehicle", 1, 0, "Display", &display);
     qmlRegisterSingletonType(QUrl(QStringLiteral("qrc:/qml/style/Theme.qml")), "Style", 1, 0, "Theme");

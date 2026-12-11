@@ -3,29 +3,28 @@
 #include <QObject>
 #include <QSettings>
 
-// Day / night choice for the screen. Kept between runs.
+// Light or dark screen, switched with the button in the status bar.
+// Kept between runs.
 class DisplaySettings : public QObject
 {
     Q_OBJECT
-    Q_PROPERTY(int mode READ mode WRITE setMode NOTIFY modeChanged)
+    Q_PROPERTY(bool light READ light WRITE setLight NOTIFY lightChanged)
 
 public:
-    enum Mode { Auto = 0, Day = 1, Night = 2 };
-    Q_ENUM(Mode)
-
     explicit DisplaySettings(QObject* parent = nullptr);
 
-    int mode() const { return mode_; }
-    void setMode(int mode);
+    bool light() const { return light_; }
+    void setLight(bool light);
+    Q_INVOKABLE void toggle() { setLight(!light_); }
 
-    // From the command line: overrides the saved value for this run only
-    void force(int mode);
+    // From the command line: for this run only, not saved
+    void force(bool light);
 
 Q_SIGNALS:
-    void modeChanged();
+    void lightChanged();
 
 private:
     QSettings settings_{QStringLiteral("car-core"), QStringLiteral("car-core")};  // ~/.config/car-core/
-    int mode_ = Auto;
+    bool light_ = false;
     bool forced_ = false;
 };

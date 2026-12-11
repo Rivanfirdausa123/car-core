@@ -1,9 +1,10 @@
 import QtQuick
 import Vehicle 1.0
 import Style 1.0
+import "Icons.js" as Icons
 
-// Outside temperature, clock, CAN link. Holding the clock opens the
-// service screen.
+// Outside temperature, clock, light/dark button, CAN link. Holding the
+// clock opens the service screen.
 Item {
     id: bar
 
@@ -53,6 +54,33 @@ Item {
         anchors.rightMargin: 28
         anchors.verticalCenter: parent.verticalCenter
         spacing: 8
+
+        // Light / dark screen. Shows the current one.
+        Item {
+            anchors.verticalCenter: parent.verticalCenter
+            width: 52
+            height: 44
+
+            Rectangle {
+                anchors.fill: parent
+                radius: 10
+                color: Theme.pressed
+                visible: themeArea.pressed
+            }
+            Icon {
+                anchors.centerIn: parent
+                width: 26
+                height: 26
+                fill: Theme.light ? Icons.sun.fill : Icons.moon.fill
+                stroke: Theme.light ? Icons.sun.stroke : ""
+                color: Theme.text
+            }
+            MouseArea {
+                id: themeArea
+                anchors.fill: parent
+                onClicked: Display.toggle()
+            }
+        }
 
         Text {
             anchors.verticalCenter: parent.verticalCenter

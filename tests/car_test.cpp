@@ -32,24 +32,23 @@ private Q_SLOTS:
         QStandardPaths::setTestModeEnabled(true);
     }
 
-    void displayModeIsKept()
+    void lightOrDarkIsKept()
     {
         {
             DisplaySettings d;
-            d.setMode(DisplaySettings::Auto);
-            d.setMode(DisplaySettings::Night);
+            d.setLight(false);
+            d.toggle();
+            QVERIFY(d.light());
         }
         DisplaySettings again;
-        QCOMPARE(again.mode(), int(DisplaySettings::Night));
+        QVERIFY(again.light());
 
         // --theme on the command line is for one run only
-        again.force(DisplaySettings::Day);
+        again.force(false);
+        QVERIFY(!again.light());
         DisplaySettings third;
-        QCOMPARE(third.mode(), int(DisplaySettings::Night));
-
-        third.setMode(7);
-        QCOMPARE(third.mode(), int(DisplaySettings::Night));
-        third.setMode(DisplaySettings::Auto);
+        QVERIFY(third.light());
+        third.setLight(false);
     }
 
     void encodesBodyCommand()

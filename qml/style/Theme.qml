@@ -2,15 +2,11 @@ pragma Singleton
 import QtQuick
 import Vehicle 1.0
 
-// Colours for day and night. Night uses the same surfaces as climate-panel
-// and the lamp colours of instrument-cluster. Day is for bright sun, with
-// darker lamp colours so they still read on white.
-//
-// Auto follows the lamps, like the illumination wire in a car: parking or
-// low beam on means night.
+// Colours for the light and the dark screen. Dark uses the same surfaces
+// as climate-panel and the lamp colours of instrument-cluster. Light is for
+// bright sun, with darker lamp colours so they still read on white.
 QtObject {
-    readonly property bool light: Display.mode === Display.Day
-        || (Display.mode === Display.Auto && !Car.parkingLampsOn && !Car.lowBeamOn)
+    readonly property bool light: Display.light
 
     readonly property color background: light ? "#eceef1" : "#0d0f12"
     readonly property color surface: light ? "#f7f8fa" : "#15181c"

@@ -1,30 +1,29 @@
 #include "display_settings.h"
 
 namespace {
-const QString kModeKey = QStringLiteral("display/mode");
+const QString kLightKey = QStringLiteral("display/light");
 }
 
 DisplaySettings::DisplaySettings(QObject* parent)
     : QObject(parent)
+    , light_(settings_.value(kLightKey, false).toBool())
 {
-    const int saved = settings_.value(kModeKey, Auto).toInt();
-    mode_ = (saved >= Auto && saved <= Night) ? saved : Auto;
 }
 
-void DisplaySettings::setMode(int mode)
+void DisplaySettings::setLight(bool light)
 {
-    if (mode < Auto || mode > Night || mode == mode_) {
+    if (light == light_) {
         return;
     }
-    mode_ = mode;
+    light_ = light;
     if (!forced_) {
-        settings_.setValue(kModeKey, mode_);
+        settings_.setValue(kLightKey, light_);
     }
-    Q_EMIT modeChanged();
+    Q_EMIT lightChanged();
 }
 
-void DisplaySettings::force(int mode)
+void DisplaySettings::force(bool light)
 {
     forced_ = true;
-    setMode(mode);
+    setLight(light);
 }

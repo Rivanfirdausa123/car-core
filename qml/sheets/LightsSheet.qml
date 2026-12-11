@@ -61,7 +61,6 @@ Item {
         font.pixelSize: 18
     }
     LevelSlider {
-        id: ambient
         anchors.top: ambientLabel.bottom
         anchors.topMargin: 8
         width: parent.width
@@ -71,37 +70,5 @@ Item {
         snapMode: LevelSlider.SnapAlways
         value: Car.ambientLevel
         onMoved: Car.ambientLevel = value
-    }
-
-    // Day / night for the screen itself. Auto follows the lamps.
-    Text {
-        id: screenLabel
-        anchors.top: ambient.bottom
-        anchors.topMargin: 30
-        text: "Screen"
-        color: Theme.text
-        font.family: Theme.font
-        font.pixelSize: 18
-    }
-    Text {
-        anchors.right: parent.right
-        anchors.baseline: screenLabel.baseline
-        text: Theme.light ? "Day" : "Night"
-        color: Theme.muted
-        font.family: Theme.font
-        font.pixelSize: 18
-    }
-    Segmented {
-        anchors.top: screenLabel.bottom
-        anchors.topMargin: 14
-        width: parent.width
-        height: 80
-        current: Display.mode
-        model: [
-            { label: "", big: "AUTO" },
-            { label: "", icon: Icons.sun },
-            { label: "", icon: Icons.moon }
-        ]
-        onPicked: index => Display.mode = index
     }
 }
