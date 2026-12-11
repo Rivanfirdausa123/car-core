@@ -48,23 +48,23 @@ Window {
 
             Sheet {
                 title: "Lights"
-                panelHeight: 560
+                panelHeight: 420
                 open: stage.sheet === "lights"
-                onOpenChanged: if (!open && stage.sheet === "lights") stage.sheet = ""
+                onCloseRequested: stage.sheet = ""
                 LightsSheet { anchors.fill: parent }
             }
             Sheet {
                 title: "Windows"
                 panelHeight: 470
                 open: stage.sheet === "windows"
-                onOpenChanged: if (!open && stage.sheet === "windows") stage.sheet = ""
+                onCloseRequested: stage.sheet = ""
                 WindowsSheet { anchors.fill: parent }
             }
             Sheet {
                 title: "Drive mode"
                 panelHeight: 382
                 open: stage.sheet === "drive"
-                onOpenChanged: if (!open && stage.sheet === "drive") stage.sheet = ""
+                onCloseRequested: stage.sheet = ""
                 DriveSheet { anchors.fill: parent }
             }
 

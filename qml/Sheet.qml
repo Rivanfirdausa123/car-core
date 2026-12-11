@@ -9,6 +9,9 @@ Item {
     property bool open: false
     property string title: ""
     property real panelHeight: 460
+    // Whoever opens the sheet closes it; writing `open` here would break
+    // that binding and the sheet would never open again.
+    signal closeRequested()
     default property alias content: body.data
 
     anchors.fill: parent
@@ -16,7 +19,8 @@ Item {
 
     MouseArea {
         anchors.fill: parent
-        onClicked: sheet.open = false
+        enabled: sheet.open
+        onClicked: sheet.closeRequested()
     }
 
     Rectangle {
