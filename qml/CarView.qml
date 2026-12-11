@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
 import Vehicle 1.0
-import "Theme.js" as Theme
+import Style 1.0
 import "Icons.js" as Icons
 
 // The car seen from above, nose up. Everything on it comes from what the
@@ -33,8 +33,8 @@ Item {
 
         component Beam: Shape {
             property real spread: 1
-            property color tint: "#fff4dc"
-            property real strength: 0.32
+            property color tint: Theme.beam
+            property real strength: Theme.beamStrength
             property bool lit: false
             property real fromX: 0
             property real fromY: 0
@@ -89,7 +89,7 @@ Item {
                 radius: 4
                 color: Theme.tyre
                 border.width: 1.5
-                border.color: view.tyreLow[index] ? Theme.fault : "#2b3038"
+                border.color: view.tyreLow[index] ? Theme.fault : Theme.tyreEdge
             }
         }
 
@@ -112,7 +112,7 @@ Item {
             }
             // roof
             ShapePath {
-                fillColor: "#20252b"
+                fillColor: Theme.roof
                 strokeColor: "transparent"
                 PathSvg { path: "M74 232 C100 226 140 226 166 232 V352 C140 358 100 358 74 352 Z" }
             }
@@ -126,7 +126,7 @@ Item {
             // bonnet crease
             ShapePath {
                 fillColor: "transparent"
-                strokeColor: "#262c33"
+                strokeColor: Theme.crease
                 strokeWidth: 1
                 PathSvg { path: "M88 74 C92 110 92 140 90 168 M152 74 C148 110 148 140 150 168" }
             }
@@ -212,7 +212,7 @@ Item {
                 width: 32
                 height: 7
                 radius: 3.5
-                color: Car.lowBeamOn ? "#fff4dc" : "#3a3f46"
+                color: Car.lowBeamOn ? Theme.lampOn : Theme.lampOff
                 Behavior on color { ColorAnimation { duration: 200 } }
             }
         }
@@ -225,7 +225,7 @@ Item {
                 width: 8
                 height: 8
                 radius: 4
-                color: Car.parkingLampsOn ? Theme.amber : "#2f3339"
+                color: Car.parkingLampsOn ? Theme.amber : Theme.parkingOff
             }
         }
         Repeater {
@@ -236,7 +236,7 @@ Item {
                 width: 30
                 height: 6
                 radius: 3
-                color: Car.parkingLampsOn ? Theme.red : "#3b2326"
+                color: Car.parkingLampsOn ? Theme.red : Theme.tailOff
                 opacity: Car.parkingLampsOn ? 0.9 : 1
             }
         }

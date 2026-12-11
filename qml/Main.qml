@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Window
 import Vehicle 1.0
+import Style 1.0
 import "sheets"
-import "Theme.js" as Theme
 
 Window {
     id: window
@@ -48,7 +48,7 @@ Window {
 
             Sheet {
                 title: "Lights"
-                panelHeight: 420
+                panelHeight: 560
                 open: stage.sheet === "lights"
                 onOpenChanged: if (!open && stage.sheet === "lights") stage.sheet = ""
                 LightsSheet { anchors.fill: parent }

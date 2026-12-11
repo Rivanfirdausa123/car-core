@@ -1,5 +1,6 @@
 import QtQuick
-import "Theme.js" as Theme
+import Vehicle 1.0
+import Style 1.0
 
 // Home screen tile: symbol, name, current state. The LED on top is lit
 // while the function is on, same as the buttons on the climate panel.

@@ -24,6 +24,8 @@ add_library(core_lib STATIC
     src/bus_monitor.h
     src/core_link.cpp
     src/core_link.h
+    src/display_settings.cpp
+    src/display_settings.h
     src/can/frames.cpp
     src/can/frames.h
     src/can/can_socket.cpp
@@ -41,7 +43,7 @@ qt_add_resources(car-core "core_qml"
     FILES
         qtquickcontrols2.conf
         qml/Main.qml
-        qml/Theme.js
+        qml/style/Theme.qml
         qml/Icons.js
         qml/Icon.qml
         qml/StatusBar.qml

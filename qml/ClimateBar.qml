@@ -1,6 +1,6 @@
 import QtQuick
 import Vehicle 1.0
-import "Theme.js" as Theme
+import Style 1.0
 import "Icons.js" as Icons
 
 // Climate along the bottom, as climate-panel puts it on the bus. Read only;

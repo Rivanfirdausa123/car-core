@@ -3,6 +3,7 @@
 
 #include "can/frames.h"
 #include "car_state.h"
+#include "display_settings.h"
 
 #include <QSignalSpy>
 #include <QtTest>
@@ -25,6 +26,32 @@ class CarTest : public QObject {
     Q_OBJECT
 
 private Q_SLOTS:
+    void initTestCase()
+    {
+        // Keep the display setting away from the real ~/.config
+        QStandardPaths::setTestModeEnabled(true);
+    }
+
+    void displayModeIsKept()
+    {
+        {
+            DisplaySettings d;
+            d.setMode(DisplaySettings::Auto);
+            d.setMode(DisplaySettings::Night);
+        }
+        DisplaySettings again;
+        QCOMPARE(again.mode(), int(DisplaySettings::Night));
+
+        // --theme on the command line is for one run only
+        again.force(DisplaySettings::Day);
+        DisplaySettings third;
+        QCOMPARE(third.mode(), int(DisplaySettings::Night));
+
+        third.setMode(7);
+        QCOMPARE(third.mode(), int(DisplaySettings::Night));
+        third.setMode(DisplaySettings::Auto);
+    }
+
     void encodesBodyCommand()
     {
         car::BodyCommand c;

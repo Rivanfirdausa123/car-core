@@ -1,8 +1,8 @@
 import QtQuick
 import Vehicle 1.0
+import Style 1.0
 import ".."
 import "../controls"
-import "../Theme.js" as Theme
 import "../Icons.js" as Icons
 
 // Laid out like the seats. One press runs the glass all the way, a second

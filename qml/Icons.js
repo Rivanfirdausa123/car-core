@@ -63,6 +63,15 @@ var mirror = {
     stroke: "M5 15 H28 C34.6 15 40 19 40 24 C40 29 34.6 33 28 33 H5 Z M40 24 H45"
 }
 
+var sun = {
+    fill: "M24 16 A8 8 0 1 1 23.99 16 Z",
+    stroke: "M24 4 V9 M24 39 V44 M4 24 H9 M39 24 H44 M10 10 L13.5 13.5 M34.5 34.5 L38 38 M10 38 L13.5 34.5 M34.5 13.5 L38 10"
+}
+
+var moon = {
+    fill: "M29 7 A17 17 0 1 0 41 33 A14 14 0 1 1 29 7 Z"
+}
+
 var windowUp = { stroke: "M24 38 V12 M14 22 L24 12 L34 22" }
 var windowDown = { stroke: "M24 10 V36 M14 26 L24 36 L34 26" }
 

@@ -17,6 +17,18 @@ all three can run on one `vcan0` at the same time.
 <img src="docs/lights.png" width="32%">
 </p>
 
+## Day and night
+
+In Auto the screen follows the lamps, the way a car dims its displays on the
+illumination signal: parking lamps or low beam on means night. Day and Night
+can also be picked by hand at the bottom of the Lights panel, and the choice
+is kept in `~/.config/car-core/`.
+
+<p>
+<img src="docs/day.png" width="32%">
+<img src="docs/day-windows.png" width="32%">
+</p>
+
 ## Requirements
 
 Developed on Ubuntu 22.04 with its Qt 6.2.4 packages. Any Qt 6.2 or newer
@@ -98,6 +110,7 @@ Other options:
 -f                     full screen
 --sheet windows        open with a panel up (lights, windows, drive)
 --service              open on the service screen
+--theme day            day, night or auto for this run, without saving it
 --screenshot out.png   save the window after 3 s and quit
 ```
 
@@ -118,6 +131,7 @@ normal terminal instead.
 | Drive past 15 km/h | BCM locks the doors by itself |
 | Tap a window down, tap again while it moves | glass stops where it is |
 | Quit the simulator (`q`) | dot top right turns red, readings become dashes |
+| Screen on Auto, press `d` in the simulator with lights on AUTO | headlamps come on and the screen turns dark |
 
 The first four are checked in car-core before anything is sent. The rest
 are decided by the BCM.
@@ -191,12 +205,12 @@ candump vcan0 | python3 -m cantools decode dbc/car.dbc
 
 ## Tests
 
-`tests/car_test.cpp` (Qt Test, run by `ctest`) has 16 cases. The expected
+`tests/car_test.cpp` (Qt Test, run by `ctest`) has 17 cases. The expected
 bytes for BODY_COMMAND and BODY_STATUS were produced with cantools from the
 DBC, so the C++ encoder and the DBC cannot drift apart without a test
 failing. The rest check the rules in `CarState` without a window: refusals,
-the fog lamp/low beam rule, event repetition, and the window switch running
-and stopping.
+the fog lamp/low beam rule, event repetition, the window switch running
+and stopping, and the day/night choice being kept between runs.
 
 ## Limitations
 
@@ -216,8 +230,10 @@ dbc/car.dbc            frames sent and read
 src/car_state.*        requests, reports, rules
 src/core_link.*        CAN TX/RX and timeouts
 src/bus_monitor.*      frame list for the service screen
+src/display_settings.* day / night choice, saved with QSettings
 src/can/               SocketCAN socket (from climate-panel), byte layout and CRC
 qml/                   Main, Home, CarView, Sheet, sheets/, Service, bars, controls/
+qml/style/Theme.qml    colours for day and night
 tools/bcm_sim.py       simulated BCM and TPMS, optional drive loop
 tools/setup_vcan.sh    creates vcan0
 tests/car_test.cpp

@@ -1,6 +1,6 @@
 import QtQuick
 import Vehicle 1.0
-import "Theme.js" as Theme
+import Style 1.0
 import "Icons.js" as Icons
 
 // The car, six tiles, and a line of vehicle data.

@@ -1,6 +1,7 @@
 import QtQuick
+import Vehicle 1.0
+import Style 1.0
 import QtQuick.Controls
-import "../Theme.js" as Theme
 
 // Flat slider with a thin track, in the same style as the climate panel.
 // `actual` draws a second, dimmer bar for where the hardware really is
@@ -75,7 +76,7 @@ Slider {
         width: 26
         height: 26
         radius: 13
-        color: control.pressed ? "#ffffff" : Theme.text
+        color: control.pressed ? control.fillColor : Theme.text
         border.color: Theme.background
         border.width: 3
     }

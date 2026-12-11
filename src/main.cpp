@@ -1,6 +1,7 @@
 #include "bus_monitor.h"
 #include "car_state.h"
 #include "core_link.h"
+#include "display_settings.h"
 
 #include <QCommandLineParser>
 #include <QGuiApplication>
@@ -40,13 +41,34 @@ int main(int argc, char* argv[])
     const QCommandLineOption screenshotOption(QStringLiteral("screenshot"),
                                               QStringLiteral("Save the window to a PNG after a few seconds and quit."),
                                               QStringLiteral("file"));
-    args.addOptions({interfaceOption, offlineOption, fullscreenOption, sheetOption, serviceOption, screenshotOption});
+    const QCommandLineOption themeOption(QStringLiteral("theme"),
+                                         QStringLiteral("auto, day or night for this run (normally set in the Lights panel)."),
+                                         QStringLiteral("mode"));
+    args.addOptions({interfaceOption, offlineOption, fullscreenOption, sheetOption, serviceOption, themeOption,
+                     screenshotOption});
     args.process(app);
 
     CarState car;
     BusMonitor bus;
     qmlRegisterSingletonInstance("Vehicle", 1, 0, "Car", &car);
     qmlRegisterSingletonInstance("Vehicle", 1, 0, "Bus", &bus);
+
+    DisplaySettings display;
+    if (args.isSet(themeOption)) {
+        const QString mode = args.value(themeOption);
+        if (mode == QLatin1String("day")) {
+            display.force(DisplaySettings::Day);
+        } else if (mode == QLatin1String("night")) {
+            display.force(DisplaySettings::Night);
+        } else if (mode == QLatin1String("auto")) {
+            display.force(DisplaySettings::Auto);
+        } else {
+            qWarning("--theme takes auto, day or night");
+            return 2;
+        }
+    }
+    qmlRegisterSingletonInstance("Vehicle", 1, 0, "Display", &display);
+    qmlRegisterSingletonType(QUrl(QStringLiteral("qrc:/qml/style/Theme.qml")), "Style", 1, 0, "Theme");
 
     CoreLink* link = nullptr;
     if (!args.isSet(offlineOption)) {

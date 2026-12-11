@@ -1,6 +1,6 @@
 import QtQuick
 import Vehicle 1.0
-import "Theme.js" as Theme
+import Style 1.0
 
 // Outside temperature, clock, CAN link. Holding the clock opens the
 // service screen.

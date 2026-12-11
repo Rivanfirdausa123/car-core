@@ -1,6 +1,6 @@
 import QtQuick
 import Vehicle 1.0
-import "Theme.js" as Theme
+import Style 1.0
 
 // Short message above the climate bar, e.g. "Stop the car first".
 Rectangle {

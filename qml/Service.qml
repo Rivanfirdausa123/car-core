@@ -1,6 +1,6 @@
 import QtQuick
 import Vehicle 1.0
-import "Theme.js" as Theme
+import Style 1.0
 
 // Service screen, opened by holding the clock. Which ECUs are talking and
 // every frame on the bus, like cansniffer. Bytes that just changed are amber.

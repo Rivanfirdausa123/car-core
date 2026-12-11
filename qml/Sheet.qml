@@ -1,5 +1,6 @@
 import QtQuick
-import "Theme.js" as Theme
+import Vehicle 1.0
+import Style 1.0
 
 // Panel that slides up from the climate bar. Tap above it to close.
 Item {
@@ -20,8 +21,8 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        color: "#000000"
-        opacity: sheet.open ? 0.55 : 0
+        color: Theme.scrim
+        opacity: sheet.open ? Theme.scrimOpacity : 0
         Behavior on opacity { NumberAnimation { duration: 200 } }
     }
 

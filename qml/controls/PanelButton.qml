@@ -1,7 +1,8 @@
 import QtQuick
+import Vehicle 1.0
+import Style 1.0
 import QtQuick.Controls
 import ".."
-import "../Theme.js" as Theme
 
 // Hard-key style button: symbol or short label, caption underneath and an
 // indicator LED along the top edge, like the buttons on a centre console.

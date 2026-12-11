@@ -1,6 +1,7 @@
 import QtQuick
+import Vehicle 1.0
+import Style 1.0
 import ".."
-import "../Theme.js" as Theme
 
 // A row of buttons where exactly one is selected, like a rotary light switch.
 // `current` is what was asked for; `actual` is what the ECU reports. While
