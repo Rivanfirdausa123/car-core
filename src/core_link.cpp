@@ -4,6 +4,7 @@
 #include "can/can_socket.h"
 #include "can/frames.h"
 #include "car_state.h"
+#include "local_body.h"
 
 namespace {
 
@@ -75,10 +76,14 @@ void CoreLink::connectBus()
 
 void CoreLink::sendCommand()
 {
+    const car::BodyCommand command = state_->takeCommand();
+    if (local_) {
+        local_->feed(command);
+    }
     if (!socket_->isOpen()) {
         return;
     }
-    const car::Payload payload = car::encode(state_->takeCommand());
+    const car::Payload payload = car::encode(command);
     const QByteArray data(reinterpret_cast<const char*>(payload.data()), static_cast<int>(payload.size()));
     if (socket_->send(car::kBodyCommandId, data)) {
         monitor_->record(car::kBodyCommandId, data, true);

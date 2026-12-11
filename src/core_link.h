@@ -7,6 +7,7 @@
 class BusMonitor;
 class CanSocket;
 class CarState;
+class LocalBody;
 
 // CarState <-> CAN.
 //
@@ -21,6 +22,8 @@ public:
     CoreLink(CarState* state, BusMonitor* monitor, QString interfaceName, QObject* parent = nullptr);
 
     void start();
+    // Gets every BODY_COMMAND too, and answers while no BCM is heard
+    void setLocalBody(LocalBody* local) { local_ = local; }
 
 private:
     void connectBus();
@@ -32,6 +35,7 @@ private:
     BusMonitor* monitor_;
     QString interfaceName_;
     CanSocket* socket_;
+    LocalBody* local_ = nullptr;
 
     QTimer cycle_;
     QTimer retry_;

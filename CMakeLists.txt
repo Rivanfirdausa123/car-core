@@ -26,6 +26,8 @@ add_library(core_lib STATIC
     src/core_link.h
     src/display_settings.cpp
     src/display_settings.h
+    src/local_body.cpp
+    src/local_body.h
     src/can/frames.cpp
     src/can/frames.h
     src/can/can_socket.cpp

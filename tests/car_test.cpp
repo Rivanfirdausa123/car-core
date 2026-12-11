@@ -4,6 +4,7 @@
 #include "can/frames.h"
 #include "car_state.h"
 #include "display_settings.h"
+#include "local_body.h"
 
 #include <QSignalSpy>
 #include <QtTest>
@@ -49,6 +50,54 @@ private Q_SLOTS:
         DisplaySettings third;
         QVERIFY(third.light());
         third.setLight(false);
+    }
+
+    void localBodyAnswersWithoutBcm()
+    {
+        CarState car;
+        LocalBody local(&car);
+        QVERIFY(car.localBody());
+
+        car.lock();
+        local.feed(car.takeCommand());
+        QVERIFY(car.locked());
+
+        // Locked: the tailgate stays shut
+        car.openTailgate();
+        QCOMPARE(car.notice(), QStringLiteral("Unlock the car first"));
+
+        car.unlock();
+        local.feed(car.takeCommand());
+        QVERIFY(!car.locked());
+
+        // The rest of the burst must not toggle it back
+        car.openTailgate();
+        for (int i = 0; i < 4; ++i)
+            local.feed(car.takeCommand());
+        QVERIFY(car.tailgateOpen());
+        car.openTailgate();
+        local.feed(car.takeCommand());
+        QVERIFY(!car.tailgateOpen());
+
+        car.windowDown(car::FrontLeft);
+        local.feed(car.takeCommand());
+        local.advance(2.0);
+        QCOMPARE(local.status().window[0], 50);
+        local.advance(5.0);
+        QCOMPARE(local.status().window[0], 100);
+
+        car.setLightSwitch(CarState::LightsLow);
+        car.setFogFront(true);
+        local.feed(car.takeCommand());
+        QVERIFY(car.lowBeamOn());
+        QVERIFY(car.fogFrontOn());
+
+        // A real BCM turns up: LocalBody steps back
+        car.setOnline(true, false, false, false, false);
+        QVERIFY(!car.localBody());
+        car.lock();
+        local.feed(car.takeCommand());
+        QVERIFY(!car.locked());
     }
 
     void encodesBodyCommand()

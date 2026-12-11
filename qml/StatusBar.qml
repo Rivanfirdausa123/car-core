@@ -85,9 +85,8 @@ Item {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: text !== ""
-            text: Car.busName === "" ? "CAN off"
-                : Car.busError !== "" ? "No CAN"
-                : !Car.bcmOnline ? "No BCM" : ""
+            text: Car.localBody ? "Demo"
+                : Car.busError !== "" ? "No CAN" : ""
             color: Theme.muted
             font.family: Theme.font
             font.pixelSize: 15

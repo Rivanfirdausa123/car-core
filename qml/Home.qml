@@ -9,7 +9,8 @@ Item {
 
     signal openSheet(string name)
 
-    readonly property bool bcm: Car.bcmOnline
+    // A real BCM or the stand-in one in car-core
+    readonly property bool bcm: Car.bcmOnline || Car.localBody
     readonly property var modes: ["Eco", "Comfort", "Sport"]
     readonly property var lightModes: ["Off", "Auto", "Parking", "Low beam"]
 

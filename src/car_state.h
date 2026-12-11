@@ -66,6 +66,8 @@ class CarState : public QObject {
     Q_PROPERTY(bool climatePanelOnline READ climatePanelOnline NOTIFY linkChanged)
     Q_PROPERTY(bool hvacOnline READ hvacOnline NOTIFY linkChanged)
     Q_PROPERTY(int crcErrors READ crcErrors NOTIFY linkChanged)
+    // No BCM on the bus: LocalBody answers instead
+    Q_PROPERTY(bool localBody READ localBody NOTIFY linkChanged)
 
     // Short message for the driver, e.g. why a request was refused
     Q_PROPERTY(QString notice READ notice NOTIFY noticeChanged)
@@ -139,6 +141,9 @@ public:
     bool climatePanelOnline() const { return climatePanelOnline_; }
     bool hvacOnline() const { return hvacOnline_; }
     int crcErrors() const { return crcErrors_; }
+    bool localBody() const { return localBody_; }
+    void setLocalBody(bool on);
+    const car::BodyStatus& bodyStatus() const { return body_; }
 
     QString notice() const { return notice_; }
     Q_INVOKABLE void clearNotice();
@@ -211,6 +216,7 @@ private:
     bool climatePanelOnline_ = false;
     bool hvacOnline_ = false;
     int crcErrors_ = 0;
+    bool localBody_ = false;
 
     QString notice_;
 };

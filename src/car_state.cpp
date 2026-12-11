@@ -193,6 +193,11 @@ void CarState::unlock()
 void CarState::openTailgate()
 {
     if (body_.tailgateOpen) {
+        // A real BCM leaves closing to the driver; LocalBody closes it
+        if (localBody_) {
+            tailgateFrames_ = kEventFrames;
+            Q_EMIT requestChanged();
+        }
         return;
     }
     if (moving(kTailgateMaxSpeed)) {
@@ -372,6 +377,14 @@ void CarState::setOnline(bool bcm, bool tpms, bool powertrain, bool climatePanel
         Q_EMIT climateChanged();
     }
     Q_EMIT linkChanged();
+}
+
+void CarState::setLocalBody(bool on)
+{
+    if (on != localBody_) {
+        localBody_ = on;
+        Q_EMIT linkChanged();
+    }
 }
 
 void CarState::countCrcError()

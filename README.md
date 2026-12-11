@@ -64,7 +64,21 @@ sudo tools/setup_vcan.sh                  # once per boot
 python3 tools/bcm_sim.py --dark           # terminal 2
 ```
 
-Without `--drive` the car is parked. Keys in the simulator's terminal:
+car-core also runs on its own. When no BCM is heard on the bus (no vcan0,
+simulator not started, or `--no-can`), a stand-in BCM inside car-core
+(`src/local_body.*`) answers instead and the status bar says Demo. Locks,
+tailgate, mirrors, lamps, windows and drive mode all work; tyre pressures,
+fuel and the other readings stay as dashes because nothing sends them. When
+the simulator starts, its frames take over within a few hundred ms.
+
+```bash
+./build/car-core --no-can                 # no bus at all, buttons still work
+```
+
+In demo the tailgate closes with a second press, since there is no one to
+shut it by hand.
+
+Without `--drive` the simulator keeps the car parked. Keys in its terminal:
 
 ```
 1 2 3 4   open / close a door (front left, front right, rear left, rear right)
@@ -104,7 +118,7 @@ changed are amber, as in `cansniffer`.
 Other options:
 
 ```
---no-can               screen only, no bus
+--no-can               no bus, the stand-in BCM answers
 -i can0                another interface
 -f                     full screen
 --sheet windows        open with a panel up (lights, windows, drive)
@@ -129,7 +143,7 @@ normal terminal instead.
 | Front fog with the switch on 0 | switch moves to low beam, "Low beam on" |
 | Drive past 15 km/h | BCM locks the doors by itself |
 | Tap a window down, tap again while it moves | glass stops where it is |
-| Quit the simulator (`q`) | dot top right turns red, readings become dashes |
+| Quit the simulator (`q`) | "Demo" in the status bar, buttons keep working, tyres become dashes |
 | Tap the sun / moon at the top right | screen turns light or dark, and stays that way after a restart |
 
 The first four are checked in car-core before anything is sent. The rest
@@ -204,12 +218,13 @@ candump vcan0 | python3 -m cantools decode dbc/car.dbc
 
 ## Tests
 
-`tests/car_test.cpp` (Qt Test, run by `ctest`) has 17 cases. The expected
+`tests/car_test.cpp` (Qt Test, run by `ctest`) has 18 cases. The expected
 bytes for BODY_COMMAND and BODY_STATUS were produced with cantools from the
 DBC, so the C++ encoder and the DBC cannot drift apart without a test
 failing. The rest check the rules in `CarState` without a window: refusals,
 the fog lamp/low beam rule, event repetition, the window switch running
-and stopping, and the light/dark choice being kept between runs.
+and stopping, the stand-in BCM answering and stepping back when a real one
+appears, and the light/dark choice being kept between runs.
 
 ## Limitations
 
@@ -230,6 +245,7 @@ src/car_state.*        requests, reports, rules
 src/core_link.*        CAN TX/RX and timeouts
 src/bus_monitor.*      frame list for the service screen
 src/display_settings.* light / dark choice, saved with QSettings
+src/local_body.*       stand-in BCM for when none is on the bus
 src/can/               SocketCAN socket (from climate-panel), byte layout and CRC
 qml/                   Main, Home, CarView, Sheet, sheets/, Service, bars, controls/
 qml/style/Theme.qml    colours for light and dark

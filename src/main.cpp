@@ -2,6 +2,7 @@
 #include "car_state.h"
 #include "core_link.h"
 #include "display_settings.h"
+#include "local_body.h"
 
 #include <QCommandLineParser>
 #include <QGuiApplication>
@@ -65,9 +66,13 @@ int main(int argc, char* argv[])
     qmlRegisterSingletonInstance("Vehicle", 1, 0, "Display", &display);
     qmlRegisterSingletonType(QUrl(QStringLiteral("qrc:/qml/style/Theme.qml")), "Style", 1, 0, "Theme");
 
+    LocalBody local(&car);
     CoreLink* link = nullptr;
     if (!args.isSet(offlineOption)) {
         link = new CoreLink(&car, &bus, args.value(interfaceOption), &app);
+        link->setLocalBody(&local);
+    } else {
+        local.takeCommandsItself();
     }
 
     QQmlApplicationEngine engine;
